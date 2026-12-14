@@ -30,3 +30,7 @@ Copy the repository into the Git forge of your team. The first tutorial gives th
 ## License
 
 Apache License 2.0. Read the file `LICENSE`.
+
+## Source
+
+GitHub has a mirror of this repository. Do not open a pull request there: the changes come from the source.
