@@ -10,6 +10,9 @@ This repository is the example of the Offhelm tutorials. It contains one small H
 
 The API listens on port 8080. The variable `PORT` changes the port.
 
+The folder `apps/shop` contains a small web app. It shows the orders that it gets from the API. The variable
+`ORDERS_URL` gives the address of the API.
+
 ## Run the API on your computer
 
 ```bash
