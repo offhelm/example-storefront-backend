@@ -25,10 +25,21 @@ func writeJSON(w http.ResponseWriter, v any) {
 	}
 }
 
+type statusWriter struct {
+	http.ResponseWriter
+	status int
+}
+
+func (w *statusWriter) WriteHeader(status int) {
+	w.status = status
+	w.ResponseWriter.WriteHeader(status)
+}
+
 func logged(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		next.ServeHTTP(w, r)
-		log.Printf("request method=%s path=%s status=200", r.Method, r.URL.Path)
+		sw := &statusWriter{ResponseWriter: w, status: http.StatusOK}
+		next.ServeHTTP(sw, r)
+		log.Printf("request method=%s path=%s status=%d", r.Method, r.URL.Path, sw.status)
 	})
 }
 
@@ -36,6 +47,10 @@ func main() {
 	port := os.Getenv("PORT")
 	if port == "" {
 		port = "8080"
+	}
+	logLevel := os.Getenv("LOG_LEVEL")
+	if logLevel == "" {
+		logLevel = "info"
 	}
 
 	mux := http.NewServeMux()
@@ -47,6 +62,6 @@ func main() {
 	})
 
 	log.SetFlags(0)
-	log.Printf("api listening port=%s", port)
+	log.Printf("api listening port=%s log_level=%s", port, logLevel)
 	log.Fatal(http.ListenAndServe(":"+port, logged(mux)))
 }
