@@ -29,7 +29,7 @@ Copy the repository into the Git forge of your team. The first tutorial gives th
 
 ## License
 
-Apache License 2.0. Read the file `LICENSE`.
+MIT License. Read the file `LICENSE`.
 
 ## Source
 
